@@ -9,10 +9,10 @@ import { NoahSidebarComponent } from './layout/sidebar/sidebar.component';
 import type { NoahSidebarSection } from './layout/sidebar/sidebar.component';
 import { OperationLoadingService } from '@dandy1103/common';
 import { Subscription } from 'rxjs';
-import { SHELL_APPS, appByRepo, appFromPath } from './core/app-manifest';
+import { SHELL_APPS, appByRepo, appFromPath, remoteStylesForRoute } from './core/app-manifest';
 import { CatalogStore } from './core/catalog.store';
 import { ShellSessionStore } from './core/shell-session.store';
-import { signedIn } from './require-session';
+import { signedIn } from './app.routes';
 import { ToastComponent } from './toast/toast.component';
 
 @Component({
@@ -64,7 +64,7 @@ export class AppComponent implements OnDestroy {
       const route = this.activeApp().route;
       const stylesheet = document.createElement('link');
       stylesheet.rel = 'stylesheet';
-      stylesheet.href = `/remotes/${route}/styles.css`;
+      stylesheet.href = remoteStylesForRoute(route);
       stylesheet.dataset['noahRemoteStyles'] = route;
       document.head.append(stylesheet);
       onCleanup(() => stylesheet.remove());

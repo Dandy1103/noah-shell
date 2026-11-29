@@ -7,6 +7,9 @@ export interface ShellAppManifest {
   layout: ShellLayout;
 }
 
+export const remoteEntryForRoute = (route: string): string => `/remotes/${route}/remoteEntry.json`;
+export const remoteStylesForRoute = (route: string): string => `/remotes/${route}/styles.css`;
+
 export const SHELL_APPS: readonly ShellAppManifest[] = [
   { repo: 'noah-portal', route: 'portal', label: '入口', layout: 'full' },
   { repo: 'noah-hrm', route: 'hrm', label: '人資管理', layout: 'sidebar' },

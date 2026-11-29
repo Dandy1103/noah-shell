@@ -1,26 +1,30 @@
 import { loadRemoteModule } from '@angular-architects/native-federation';
 import { Routes } from '@angular/router';
-import { requireSession } from './require-session';
+import { catchError, from, map, of, timeout } from 'rxjs';
+import { createSessionCheck } from '@dandy1103/common';
 import { RemoteErrorComponent } from './shell/remote-error.component';
+import { remoteEntryForRoute } from './core/app-manifest';
+
+export const signedIn = createSessionCheck({ reuseResult: true, redirectOnNetworkError: true });
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'portal' },
-  remote('portal', 'noah-portal'),
-  remote('hrm', 'noah-hrm'),
-  remote('notice', 'noah-notice'),
-  remote('notify', 'noah-notify'),
-  remote('docs', 'noah-docs'),
-  remote('calendar', 'noah-calendar'),
-  remote('account', 'noah-account'),
-  remote('apps', 'noah-apps'),
-  remote('crm', 'noah-crm'),
-  remote('erp', 'noah-erp'),
-  remote('itsm', 'noah-itsm'),
-  remote('lms', 'noah-lms'),
-  remote('approval', 'noah-approval'),
-  remote('affairs', 'noah-affairs'),
-  remote('payroll', 'noah-payroll'),
-  remote('project', 'noah-project'),
+  remote('portal'),
+  remote('hrm'),
+  remote('notice'),
+  remote('notify'),
+  remote('docs'),
+  remote('calendar'),
+  remote('account'),
+  remote('apps'),
+  remote('crm'),
+  remote('erp'),
+  remote('itsm'),
+  remote('lms'),
+  remote('approval'),
+  remote('affairs'),
+  remote('payroll'),
+  remote('project'),
   { path: '**', redirectTo: 'portal' },
 ];
 
@@ -28,12 +32,19 @@ interface RemoteRouteModule {
   remoteRoutes: Routes;
 }
 
-function remote(path: string, name: string): Routes[number] {
+const remoteLoadTimeoutMs = 15_000;
+
+function remote(path: string): Routes[number] {
   return {
     path,
-    canActivate: [requireSession],
-    loadChildren: () => loadRemoteModule<RemoteRouteModule>(name, './routes')
-      .then((module) => module.remoteRoutes)
-      .catch((): Routes => [{ path: '**', component: RemoteErrorComponent, data: { app: name } }]),
+    canActivate: [signedIn],
+    loadChildren: () => from(loadRemoteModule<RemoteRouteModule>({
+      remoteEntry: remoteEntryForRoute(path),
+      exposedModule: './routes',
+    })).pipe(
+      timeout(remoteLoadTimeoutMs),
+      map((module) => module.remoteRoutes),
+      catchError(() => of<Routes>([{ path: '**', component: RemoteErrorComponent, data: { app: `noah-${path}` } }])),
+    ),
   };
 }

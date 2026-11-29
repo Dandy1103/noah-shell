@@ -1,12 +1,13 @@
 {
-  "extends": "./tsconfig.app.json",
+  "extends": "./tsconfig.json",
   "compilerOptions": {
-    "baseUrl": "./",
-    "paths": {
-      "@dandy1103/ui": [
-        "../noah-ui/projects/ui/src/public-api.ts"
-      ]
-    }
+    "outDir": "./out-tsc/app",
+    "types": []
   },
-  "include": []
+  "files": [
+    "src/main.ts"
+  ],
+  "include": [
+    "src/**/*.d.ts"
+  ]
 }
