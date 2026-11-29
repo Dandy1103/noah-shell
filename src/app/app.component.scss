@@ -33,8 +33,18 @@
     grid-template-rows: 56px 0 1fr;
   }
 
+  noah-header {
+    grid-row: 1;
+  }
+
+  noah-navbar {
+    grid-row: 2;
+  }
+
   .shell__body {
+    grid-row: 3;
     flex-direction: column;
+    min-height: 0;
   }
 
   .shell__content {

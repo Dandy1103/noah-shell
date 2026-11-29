@@ -82,6 +82,7 @@ function remote(port) {
     target: `http://localhost:${port}`,
     secure: false,
     changeOrigin: false,
+    proxyTimeout: 5_000,
     pathRewrite: { '^/remotes/[^/]+': '' },
   };
 }
