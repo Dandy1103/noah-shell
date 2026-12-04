@@ -10,9 +10,8 @@
           </div>
           <div class="mobile-sidebar__sheet-links">
             @for (link of section.links; track $index) {
-              <a [routerLink]="link.path" routerLinkActive="is-active"
-                 [routerLinkActiveOptions]="{ exact: link.exact === true || link.path === '/' }"
-                 ariaCurrentWhenActive="page" (click)="closeMobile()">{{ link.label }}</a>
+            <a [routerLink]="link.path" [class.is-active]="matchesCurrentRoute(link)"
+               [attr.aria-current]="matchesCurrentRoute(link) ? 'page' : null" (click)="closeMobile()">{{ link.label }}</a>
             }
           </div>
         </section>
@@ -34,13 +33,14 @@
   </div>
   <div class="desktop-menu">
     @for (section of sections; track $index) {
-      <section>
+      <section [class.desktop-menu__section--scrollable]="section.scrollable">
         <p>{{ section.title }}</p>
-        @for (link of section.links; track $index) {
-          <a [routerLink]="link.path" routerLinkActive="is-active"
-             [routerLinkActiveOptions]="{ exact: link.exact === true || link.path === '/' }"
-             ariaCurrentWhenActive="page">{{ link.label }}</a>
-        }
+        <div class="desktop-menu__links">
+          @for (link of section.links; track $index) {
+            <a [routerLink]="link.path" [class.is-active]="matchesCurrentRoute(link)"
+               [attr.aria-current]="matchesCurrentRoute(link) ? 'page' : null" [title]="link.label">{{ link.label }}</a>
+          }
+        </div>
       </section>
     }
   </div>

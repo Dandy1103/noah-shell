@@ -1,17 +1,18 @@
 import { Component, DestroyRef, HostListener, Input, inject, signal } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
 
 export interface NoahSidebarSection {
   title: string;
-  links: readonly { label: string; path: string; exact?: boolean }[];
+  links: readonly { label: string; path: string; exact?: boolean; activeWhen?: readonly string[] }[];
+  scrollable?: boolean;
 }
 
 @Component({
   selector: 'noah-sidebar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss',
 })
@@ -72,9 +73,10 @@ export class NoahSidebarComponent {
     if (index >= 0) this.selectedSection.set(index);
   }
 
-  private matchesCurrentRoute(link: NoahSidebarSection['links'][number]): boolean {
+  matchesCurrentRoute(link: NoahSidebarSection['links'][number]): boolean {
     const current = this.router.url.split(/[?#]/, 1)[0].replace(/\/+$/, '') || '/';
     const path = link.path.replace(/\/+$/, '') || '/';
+    if (link.activeWhen?.includes(current)) return true;
     return link.exact === true || path === '/'
       ? current === path
       : current === path || current.startsWith(`${path}/`);
