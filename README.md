@@ -11,7 +11,9 @@ npm install
 npm start
 ```
 
-開發伺服器預設使用 `http://127.0.0.1:8080` 作為 Core。需要不同位置時設定 `CORE_URL`。
+開發伺服器本機只啟動 Shell 與前端 remotes；`/api`、登入與資料透過 dev proxy 連到 `noah-core` develop 與 dev DB，不啟動本機 Core 或 PostgreSQL。
+
+若有特殊需求要連接其他 Core，才設定 `CORE_URL`。
 
 ```bash
 CORE_URL=http://127.0.0.1:8081 npm start
@@ -46,3 +48,7 @@ export const remoteRoutes: Routes = [
 Shell 根據第一段網址載入對應 remote。例如 `/hrm/employees` 由 Shell 選擇 `noah-hrm`，再把 `employees` 交給 HRM 的 `remoteRoutes`。業務 App 不再啟動第二個 Router，也不再渲染 Header、Navbar 或 Sidebar。
 
 部署時，Shell 位於網站根目錄，remote 位於 `/remotes/<route>/`。開發時可以分別啟動 Shell 與各 remote，Shell 的 proxy 會使用相同公開路徑。
+
+## API 與資料庫環境
+
+本專案本機只啟動前端 remote 或 Shell，不啟動 `noah-core`，也不使用本機 PostgreSQL。`/api`、登入與資料透過 dev proxy 連到 `noah-core` develop 與 dev DB。本專案不需要 `.env.local`。
