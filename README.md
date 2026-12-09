@@ -13,12 +13,6 @@ npm start
 
 開發伺服器本機只啟動 Shell 與前端 remotes；`/api`、登入與資料透過 dev proxy 連到 `noah-core` develop 與 dev DB，不啟動本機 Core 或 PostgreSQL。
 
-若有特殊需求要連接其他 Core，才設定 `CORE_URL`。
-
-```bash
-CORE_URL=http://127.0.0.1:8081 npm start
-```
-
 ## 邊界
 
 Shell 負責：

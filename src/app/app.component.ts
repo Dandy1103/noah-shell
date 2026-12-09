@@ -15,11 +15,12 @@ import { ShellSessionStore } from './core/shell-session.store';
 import { ProjectNavigationApiService, type ProjectNavigationItem } from './core/project-navigation-api.service';
 import { signedIn } from './app.routes';
 import { ToastComponent } from './toast/toast.component';
+import { CatalogErrorComponent } from './shell/catalog-error/catalog-error.component';
 
 @Component({
   selector: 'noah-root',
   standalone: true,
-  imports: [RouterOutlet, NoahLoadingMaskComponent, NoahHeaderComponent, NoahNavbarComponent, NoahSidebarComponent, ToastComponent],
+  imports: [RouterOutlet, NoahLoadingMaskComponent, NoahHeaderComponent, NoahNavbarComponent, NoahSidebarComponent, ToastComponent, CatalogErrorComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
@@ -51,6 +52,7 @@ export class AppComponent implements OnDestroy {
 
   readonly activeApp = computed(() => appFromPath(this.pathname()));
   readonly catalog = this.catalogStore.catalog;
+  readonly catalogStatus = this.catalogStore.status;
   readonly userName = this.sessionStore.userName;
   readonly navGroups = computed(() => buildNavbar(this.catalog()));
   readonly sidebar = computed(() => {
@@ -130,6 +132,10 @@ export class AppComponent implements OnDestroy {
     } finally {
       this.projectNavigationLoading = false;
     }
+  }
+
+  async retryCatalog(): Promise<void> {
+    await this.catalogStore.refresh();
   }
 
   ngOnDestroy(): void {

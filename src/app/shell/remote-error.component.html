@@ -1,0 +1,10 @@
+<section class="u-grid u-gap-md u-max-w-720 u-mx-auto u-p-xl u-border u-rounded u-bg-raised" role="alert">
+  <h1 class="u-m-0 u-text-xl">功能暫時無法載入</h1>
+  <p class="u-m-0 u-text-secondary">{{ app }} 的程式沒有載入完成，可能是服務尚未啟動或網路暫時中斷。</p>
+  <div class="u-flex u-flex-wrap u-gap-sm">
+    <noah-button type="button" message="重新嘗試" (click)="reload()" />
+    @if (app !== 'noah-portal') {
+      <noah-button type="button" variant="secondary" message="回到入口" (click)="goHome()" />
+    }
+  </div>
+</section>

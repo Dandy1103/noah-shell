@@ -1,4 +1,6 @@
-@if (ready()) {
+@if (ready() && !catalog() && catalogStatus() === 'unavailable') {
+  <noah-catalog-error [loading]="catalogStatus() === 'refreshing'" (retry)="retryCatalog()" />
+} @else if (ready()) {
 <div class="shell" [class.shell--sidebar]="activeApp().layout === 'sidebar'">
   <noah-header homeHref="/portal" [productLabel]="currentLabel()" [userName]="userName()" [actions]="headerActions()" />
   <noah-navbar [groups]="navGroups()" [currentLabel]="currentLabel()" [userName]="userName()" [accountActions]="headerActions()" />
