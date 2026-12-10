@@ -1,0 +1,7 @@
+<section class="catalog-error" role="alert">
+  <h1>導航暫時無法載入</h1>
+  <p>目前無法取得系統功能清單，請確認網路後再試一次。</p>
+  <button type="button" [disabled]="loading" (click)="retry.emit()">
+    {{ loading ? '載入中…' : '重新載入' }}
+  </button>
+</section>

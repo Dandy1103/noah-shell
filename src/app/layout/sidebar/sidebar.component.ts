@@ -1,4 +1,4 @@
-import { Component, DestroyRef, HostListener, Input, inject, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, Input, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
@@ -14,6 +14,7 @@ export interface NoahSidebarSection {
   standalone: true,
   imports: [RouterLink],
   templateUrl: './sidebar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './sidebar.component.scss',
 })
 export class NoahSidebarComponent {

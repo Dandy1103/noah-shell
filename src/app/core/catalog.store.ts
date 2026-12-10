@@ -32,7 +32,6 @@ export class CatalogStore {
       this.value.set(candidate);
       this.state.set('ready');
     } catch {
-      this.value.set(null);
       this.state.set('unavailable');
     }
   }

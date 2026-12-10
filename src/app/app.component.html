@@ -1,4 +1,6 @@
-@if (ready()) {
+@if (ready() && !catalog() && catalogStatus() === 'unavailable') {
+  <noah-catalog-error [loading]="catalogStatus() === 'refreshing'" (retry)="retryCatalog()" />
+} @else if (ready()) {
 <div class="shell" [class.shell--sidebar]="activeApp().layout === 'sidebar'">
   <noah-header homeHref="/portal" [productLabel]="currentLabel()" [userName]="userName()" [actions]="headerActions()" />
   <noah-navbar [groups]="navGroups()" [currentLabel]="currentLabel()" [userName]="userName()" [accountActions]="headerActions()" />
@@ -14,6 +16,15 @@
 </div>
 }
 @if (remoteLoading() || loading.phase() !== 'hidden') {
-  <noah-loading-mask [phase]="remoteLoading() ? 'visible' : loading.phase()" [fadeDuration]="loading.fadeDuration" label="處理中..." />
+  <div
+    class="shell-loading"
+    [class.shell-loading--leaving]="!remoteLoading() && loading.phase() === 'leaving'"
+    role="progressbar"
+    aria-label="處理中...">
+    <div class="shell-loading__body">
+      <img class="shell-loading__logo" src="assets/images/logo.png" width="96" height="96" alt="">
+      <span class="shell-loading__label">處理中...</span>
+    </div>
+  </div>
 }
 <app-toast />

@@ -1,6 +1,5 @@
-import { Component, DestroyRef, HostListener, OnDestroy, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, OnDestroy, computed, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationCancel, NavigationEnd, NavigationError, RouteConfigLoadStart, Router, RouterOutlet } from '@angular/router';
-import { NoahLoadingMaskComponent } from '@dandy1103/ui';
 import { NoahHeaderComponent } from './layout/header/header.component';
 import type { NoahHeaderAction } from './layout/header/header.component';
 import { NoahNavbarComponent } from './layout/navbar/navbar.component';
@@ -15,12 +14,14 @@ import { ShellSessionStore } from './core/shell-session.store';
 import { ProjectNavigationApiService, type ProjectNavigationItem } from './core/project-navigation-api.service';
 import { signedIn } from './app.routes';
 import { ToastComponent } from './toast/toast.component';
+import { CatalogErrorComponent } from './shell/catalog-error/catalog-error.component';
 
 @Component({
   selector: 'noah-root',
   standalone: true,
-  imports: [RouterOutlet, NoahLoadingMaskComponent, NoahHeaderComponent, NoahNavbarComponent, NoahSidebarComponent, ToastComponent],
+  imports: [RouterOutlet, NoahHeaderComponent, NoahNavbarComponent, NoahSidebarComponent, ToastComponent, CatalogErrorComponent],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnDestroy {
@@ -51,6 +52,7 @@ export class AppComponent implements OnDestroy {
 
   readonly activeApp = computed(() => appFromPath(this.pathname()));
   readonly catalog = this.catalogStore.catalog;
+  readonly catalogStatus = this.catalogStore.status;
   readonly userName = this.sessionStore.userName;
   readonly navGroups = computed(() => buildNavbar(this.catalog()));
   readonly sidebar = computed(() => {
@@ -130,6 +132,10 @@ export class AppComponent implements OnDestroy {
     } finally {
       this.projectNavigationLoading = false;
     }
+  }
+
+  async retryCatalog(): Promise<void> {
+    await this.catalogStore.refresh();
   }
 
   ngOnDestroy(): void {

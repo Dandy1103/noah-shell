@@ -20,7 +20,13 @@
 			"architect": {
 				"build": {
 					"builder": "@angular-architects/native-federation:build",
-					"options": {},
+					"options": {
+						"entryPoints": [
+							"src\\main.ts"
+						],
+						"projectName": "noah-shell",
+						"tsConfig": "tsconfig.federation.json"
+					},
 					"configurations": {
 						"production": {
 							"target": "noah-shell:esbuild:production"
@@ -38,15 +44,12 @@
 						"target": "noah-shell:serve-original:development",
 						"rebuildDelay": 0,
 						"dev": true,
-						"port": 0
-					},
-					"configurations": {
-						"ui-local": {
-							"target": "noah-shell:serve-original:ui-local",
-							"rebuildDelay": 0,
-							"dev": true,
-							"port": 0
-						}
+						"port": 0,
+						"entryPoints": [
+							"src\\main.ts"
+						],
+						"projectName": "noah-shell",
+						"tsConfig": "tsconfig.federation.json"
 					}
 				},
 				"test": {
@@ -110,15 +113,6 @@
 							"optimization": false,
 							"extractLicenses": false,
 							"sourceMap": true
-						},
-						"ui-local": {
-							"optimization": false,
-							"extractLicenses": false,
-							"sourceMap": true,
-							"tsConfig": "tsconfig.ui-local.json",
-							"styles": [
-								"src/styles.ui-local.scss"
-							]
 						}
 					},
 					"defaultConfiguration": "production"
@@ -135,14 +129,37 @@
 						},
 						"development": {
 							"buildTarget": "noah-shell:esbuild:development"
-						},
-						"ui-local": {
-							"buildTarget": "noah-shell:esbuild:ui-local"
 						}
 					},
 					"defaultConfiguration": "development"
 				}
 			}
+		}
+	},
+	"schematics": {
+		"@schematics/angular:component": {
+			"type": "component"
+		},
+		"@schematics/angular:directive": {
+			"type": "directive"
+		},
+		"@schematics/angular:service": {
+			"type": "service"
+		},
+		"@schematics/angular:guard": {
+			"typeSeparator": "."
+		},
+		"@schematics/angular:interceptor": {
+			"typeSeparator": "."
+		},
+		"@schematics/angular:module": {
+			"typeSeparator": "."
+		},
+		"@schematics/angular:pipe": {
+			"typeSeparator": "."
+		},
+		"@schematics/angular:resolver": {
+			"typeSeparator": "."
 		}
 	}
 }
