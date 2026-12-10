@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 export interface NoahHeaderAction {
   label: string;
@@ -10,6 +10,7 @@ export interface NoahHeaderAction {
   selector: 'noah-header',
   standalone: true,
   templateUrl: './header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './header.component.scss'
 })
 export class NoahHeaderComponent {

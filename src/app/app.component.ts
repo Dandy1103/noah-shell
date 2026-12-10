@@ -1,6 +1,5 @@
-import { Component, DestroyRef, HostListener, OnDestroy, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, OnDestroy, computed, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NavigationCancel, NavigationEnd, NavigationError, RouteConfigLoadStart, Router, RouterOutlet } from '@angular/router';
-import { NoahLoadingMaskComponent } from '@dandy1103/ui';
 import { NoahHeaderComponent } from './layout/header/header.component';
 import type { NoahHeaderAction } from './layout/header/header.component';
 import { NoahNavbarComponent } from './layout/navbar/navbar.component';
@@ -20,8 +19,9 @@ import { CatalogErrorComponent } from './shell/catalog-error/catalog-error.compo
 @Component({
   selector: 'noah-root',
   standalone: true,
-  imports: [RouterOutlet, NoahLoadingMaskComponent, NoahHeaderComponent, NoahNavbarComponent, NoahSidebarComponent, ToastComponent, CatalogErrorComponent],
+  imports: [RouterOutlet, NoahHeaderComponent, NoahNavbarComponent, NoahSidebarComponent, ToastComponent, CatalogErrorComponent],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnDestroy {

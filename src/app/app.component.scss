@@ -28,6 +28,57 @@
   background: var(--color-surface);
 }
 
+.shell-loading {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0f172a61;
+  animation: shell-loading-fade-in 150ms ease-in both;
+}
+
+.shell-loading--leaving { animation-name: shell-loading-fade-out; }
+
+.shell-loading__body {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-inline-size: 200px;
+  padding: 20px 24px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 12px;
+  background: var(--color-surface-raised, #fff);
+  box-shadow: 0 12px 32px var(--color-shadow, rgb(15 23 42 / 20%));
+}
+
+.shell-loading__logo {
+  display: block;
+  inline-size: 96px;
+  block-size: 96px;
+  object-fit: contain;
+  animation: shell-loading-logo-pulse 1.2s ease-in-out infinite;
+}
+
+.shell-loading__label {
+  color: var(--color-text-secondary, #64748b);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+@keyframes shell-loading-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shell-loading-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes shell-loading-logo-pulse {
+  0%, 100% { transform: scale(.94); opacity: .72; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell-loading,
+  .shell-loading--leaving,
+  .shell-loading__logo { animation: none; }
+}
+
 @media (max-width: 720px) {
   .shell {
     grid-template-rows: 56px 0 1fr;

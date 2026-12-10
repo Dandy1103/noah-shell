@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, DestroyRef, ElementRef, HostListener, Input, NgZone, ViewChild, inject, signal } from '@angular/core';
+import { AfterViewInit, Component, DestroyRef, ElementRef, HostListener, Input, NgZone, ViewChild, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { NavGroup } from './nav-catalog';
 
 export type { CatalogGroup, NavCatalog } from './nav-catalog';
@@ -7,6 +7,7 @@ export type { CatalogGroup, NavCatalog } from './nav-catalog';
   selector: 'noah-navbar',
   standalone: true,
   templateUrl: './navbar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.component.scss',
 })
 export class NoahNavbarComponent implements AfterViewInit {

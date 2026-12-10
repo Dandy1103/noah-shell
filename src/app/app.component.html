@@ -16,6 +16,15 @@
 </div>
 }
 @if (remoteLoading() || loading.phase() !== 'hidden') {
-  <noah-loading-mask [phase]="remoteLoading() ? 'visible' : loading.phase()" [fadeDuration]="loading.fadeDuration" label="處理中..." />
+  <div
+    class="shell-loading"
+    [class.shell-loading--leaving]="!remoteLoading() && loading.phase() === 'leaving'"
+    role="progressbar"
+    aria-label="處理中...">
+    <div class="shell-loading__body">
+      <img class="shell-loading__logo" src="assets/images/logo.png" width="96" height="96" alt="">
+      <span class="shell-loading__label">處理中...</span>
+    </div>
+  </div>
 }
 <app-toast />

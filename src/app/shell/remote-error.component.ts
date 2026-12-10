@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NoahButtonComponent } from '@dandy1103/ui';
 
@@ -6,6 +6,7 @@ import { NoahButtonComponent } from '@dandy1103/ui';
   selector: 'noah-remote-error',
   standalone: true,
   imports: [NoahButtonComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './remote-error.component.html',
 })
 export class RemoteErrorComponent {
