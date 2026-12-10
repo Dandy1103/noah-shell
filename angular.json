@@ -22,7 +22,7 @@
 					"builder": "@angular-architects/native-federation:build",
 					"options": {
 						"entryPoints": [
-							"src\\main.ts"
+							"src/main.ts"
 						],
 						"projectName": "noah-shell",
 						"tsConfig": "tsconfig.federation.json"
@@ -46,7 +46,7 @@
 						"dev": true,
 						"port": 0,
 						"entryPoints": [
-							"src\\main.ts"
+							"src/main.ts"
 						],
 						"projectName": "noah-shell",
 						"tsConfig": "tsconfig.federation.json"
