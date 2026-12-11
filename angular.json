@@ -94,6 +94,18 @@
 						"preserveSymlinks": true
 					},
 					"configurations": {
+						"hrm": {
+							"browser": "src/main.hrm.ts",
+							"tsConfig": "tsconfig.hrm.json",
+							"styles": ["src/local-hrm/styles.scss", "src/styles.scss"],
+							"polyfills": ["zone.js"],
+							"optimization": false,
+							"sourceMap": true,
+							"fileReplacements": [{
+								"replace": "src/app/app.routes.ts",
+								"with": "src/app/app.routes.hrm.ts"
+							}]
+						},
 						"production": {
 							"budgets": [
 								{
@@ -124,6 +136,11 @@
 						"port": 4200
 					},
 					"configurations": {
+						"hrm": {
+							"buildTarget": "noah-shell:esbuild:hrm",
+							"hmr": true,
+							"port": 4201
+						},
 						"production": {
 							"buildTarget": "noah-shell:esbuild:production"
 						},

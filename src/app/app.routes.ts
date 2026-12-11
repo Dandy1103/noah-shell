@@ -1,4 +1,5 @@
 import { loadRemoteModule } from '@angular-architects/native-federation';
+import { isDevMode } from '@angular/core';
 import { Routes } from '@angular/router';
 import { catchError, from, map, of, timeout } from 'rxjs';
 import { createSessionCheck } from '@dandy1103/common';
@@ -42,7 +43,7 @@ function remote(path: string): Routes[number] {
       remoteEntry: remoteEntryForRoute(path),
       exposedModule: './routes',
     })).pipe(
-      timeout(remoteLoadTimeoutMs),
+      timeout(path === 'notice' && isDevMode() ? 180_000 + remoteLoadTimeoutMs : remoteLoadTimeoutMs),
       map((module) => module.remoteRoutes),
       catchError(() => of<Routes>([{ path: '**', component: RemoteErrorComponent, data: { app: `noah-${path}` } }])),
     ),

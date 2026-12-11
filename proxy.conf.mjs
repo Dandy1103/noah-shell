@@ -57,7 +57,7 @@ function devPlatform() {
 export default {
   '/remotes/portal': remote(4300),
   '/remotes/hrm': remote(4301),
-  '/remotes/notice': remote(4302),
+  '/remotes/notice': { ...remote(4302), bypass: waitForNoticeAssets },
   '/remotes/notify': remote(4303),
   '/remotes/docs': remote(4304),
   '/remotes/calendar': remote(4305),
@@ -85,4 +85,32 @@ function remote(port) {
     proxyTimeout: 5_000,
     pathRewrite: { '^/remotes/[^/]+': '' },
   };
+}
+
+// Hold the original browser requests while the parallel Notice build starts.
+// Concurrent stylesheet and federation requests share one readiness probe.
+let noticeReady;
+async function waitForNoticeAssets(req) {
+  const pathname = req.url?.split('?')[0];
+  if (pathname !== '/remotes/notice/styles.css' && pathname !== '/remotes/notice/remoteEntry.json') return;
+  noticeReady ??= waitForNotice().finally(() => { noticeReady = undefined; });
+  if (!await noticeReady) return false;
+  // Undefined lets Vite forward this same request to Notice.
+}
+
+async function waitForNotice() {
+  const deadline = Date.now() + 180_000;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch('http://localhost:4302/remoteEntry.json', {
+        signal: AbortSignal.timeout(1000),
+      });
+      const manifest = response.ok && await response.json();
+      if (Array.isArray(manifest?.exposes) && manifest.exposes.some(entry => entry.key === './routes')) return true;
+    } catch {
+      // The server may be starting or still writing its first manifest.
+    }
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  return false;
 }

@@ -6,3 +6,4 @@
 /.vscode/*
 !/.vscode/extensions.json
 .DS_Store
+/src/local-hrm
