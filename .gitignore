@@ -2,6 +2,7 @@
 /tsconfig.federation.json
 /dist
 /node_modules
+/.angular/
 /.idea
 /.vscode/*
 !/.vscode/extensions.json
