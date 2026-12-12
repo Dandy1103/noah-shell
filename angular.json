@@ -72,7 +72,7 @@
 					}
 				},
 				"esbuild": {
-					"builder": "@angular-devkit/build-angular:application",
+          "builder": "@angular/build:application",
 					"options": {
 						"outputPath": "dist/noah-shell",
 						"index": "src/index.html",
